@@ -16,7 +16,7 @@ This isn't a tutorial follow-along. Every design decision here was made delibera
 - **Security group chaining** — firewall rules reference other security groups, not IP ranges. The chain is: internet → ALB → EC2 → RDS. Breaking into one tier doesn't give you access to the next.
 - **Actual high availability** — two EC2 instances across two Availability Zones. Refresh the live demo and watch the hostname change between `10.0.11.x` and `10.0.12.x`.
 - **Infrastructure as Code** — every resource is in Terraform. `terraform apply` builds the entire stack from scratch. `terraform destroy` tears it all down. Nothing exists outside of code.
-- **Working CI/CD** — every push to the `terraform/` folder triggers GitHub Actions: format check → init → validate → plan. All against the real AWS account using secrets-injected credentials.
+- **Working CI** — every push to the `terraform/` folder triggers GitHub Actions: format check → init → validate. It needs no cloud credentials, so no AWS keys are stored in GitHub.
 
 ---
 
@@ -141,7 +141,7 @@ The app displays the internal hostname of whichever EC2 instance handled the req
 
 ## CI/CD pipeline — all 7 steps green
 
-Every push to `terraform/` triggers: format check → init → validate → plan. Runs in under 25 seconds. AWS credentials live in GitHub Secrets, never in code.
+Every push to `terraform/` triggers: format check → init → validate. It runs without AWS credentials, so no keys are stored in GitHub. `terraform plan` and `apply` are run locally against the AWS account.
 
 ![GitHub Actions](docs/screenshots/15-github-actions-green.png)
 
