@@ -56,3 +56,13 @@ variable "public_key" {
   description = "SSH public key for EC2 key pair"
   type        = string
 } # updated
+
+variable "ssh_allowed_cidr" {
+  description = "CIDR allowed to SSH into the bastion host, normally your own public IP as /32"
+  type        = string
+
+  validation {
+    condition     = can(cidrhost(var.ssh_allowed_cidr, 0)) && var.ssh_allowed_cidr != "0.0.0.0/0"
+    error_message = "ssh_allowed_cidr must be a valid CIDR such as 203.0.113.10/32, and not 0.0.0.0/0."
+  }
+}
