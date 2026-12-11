@@ -4,7 +4,7 @@
 
 ![Architecture Diagram](docs/architecture.svg)
 
-**[Live Demo](http://three-tier-alb-313594929.eu-central-1.elb.amazonaws.com)** · Infrastructure may be paused to save costs — deploy your own copy in under 10 minutes using the instructions below.
+**Live demo is offline to save costs.** Every screenshot below is from a real deployment, and you can deploy your own copy in under 10 minutes with the instructions below.
 
 ---
 
