@@ -57,7 +57,7 @@ Six subnets across two AZs inside a `10.0.0.0/16` VPC. Public subnets route to a
 | `three-tier-alb-sg` | 80, 443 | `0.0.0.0/0` |
 | `three-tier-ec2-sg` | 80 | `three-tier-alb-sg` only |
 | `three-tier-rds-sg` | 3306 | `three-tier-ec2-sg` only |
-| `three-tier-bastion-sg` | 22 | `0.0.0.0/0` |
+| `three-tier-bastion-sg` | 22 | `ssh_allowed_cidr` only (your own IP as /32) |
 
 ---
 
@@ -151,6 +151,8 @@ Every push to `terraform/` triggers: format check → init → validate → plan
 
 **Why a single NAT Gateway?** One per AZ would add ~$33/month and improve AZ fault tolerance, but is unnecessary for a demo. Toggled via variable.
 
+**Why is SSH limited to one CIDR?** The bastion is the only host with a public SSH port, so `ssh_allowed_cidr` locks port 22 to the admin's own IP. Terraform rejects `0.0.0.0/0` for this variable.
+
 **Why a bastion host instead of SSM?** To demonstrate classic SSH-based network access patterns. Production would use AWS Systems Manager Session Manager — no open ports, no key management.
 
 **Why HTTP only?** HTTPS requires a registered domain and ACM certificate. Production would put CloudFront in front of the ALB with ACM for TLS termination.
@@ -165,7 +167,7 @@ Every push to `terraform/` triggers: format check → init → validate → plan
 git clone https://github.com/FabianHaxhiaj22/aws-3tier-webapp.git
 cd aws-3tier-webapp/terraform
 cp terraform.tfvars.example terraform.tfvars
-# fill in terraform.tfvars
+# fill in terraform.tfvars (set ssh_allowed_cidr to your own IP as /32)
 terraform init
 terraform apply
 terraform output alb_dns_name

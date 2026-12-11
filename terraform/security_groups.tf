@@ -84,18 +84,18 @@ resource "aws_security_group" "rds" {
   }
 }
 
-# Bastion security group — SSH access from the internet
+# Bastion security group — SSH access only from the admin's own IP range
 resource "aws_security_group" "bastion" {
   name        = "${var.project_name}-bastion-sg"
   description = "Allow inbound SSH from the internet"
   vpc_id      = aws_vpc.main.id
 
   ingress {
-    description = "SSH"
+    description = "SSH from admin CIDR"
     from_port   = 22
     to_port     = 22
     protocol    = "tcp"
-    cidr_blocks = ["0.0.0.0/0"]
+    cidr_blocks = [var.ssh_allowed_cidr]
   }
 
   egress {
